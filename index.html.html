@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Étoile Dorée | Premium Bakery & Pâtisserie</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- MODERN LUXURY DESIGN SYSTEM --- */
+        :root {
+            --primary: #2C2623;       
+            --secondary: #D4AF37;     
+            --accent: #9E7D63;        
+            --bg-light: #FDFBF7;      
+            --text-dark: #332C29;     
+            --border-color: #EFEAE4;  
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- GLOBAL RESETS --- */
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { 
+            font-family: var(--font-serif); 
+            font-weight: 400; 
+            color: var(--primary);
+        }
+
+        a { 
+            text-decoration: none; 
+            color: inherit; 
+            transition: var(--transition); 
+        }
+
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; object-fit: cover; }
+
+        /* --- STICKY HEADER & NAVIGATION --- */
+        header {
+            background-color: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 25px;
+            height: 90px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .logo span { color: var(--secondary); }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-link:hover { color: var(--secondary); }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .phone-link {
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: var(--accent);
+        }
+
+        .cart-icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            font-size: 1.3rem;
+            color: var(--primary);
+            padding: 5px;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- HERO SECTION С ТЕСТВАН СТАБИЛЕН ЛИНК --- */
+        .hero {
+            position: relative;
+            height: 70vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Използваме сигурен линк с префикс https://images.unsplash.com и филтри за компресия */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 25px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            color: white;
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 35px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 14px 35px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            border-color: white;
+            color: white;
+        }
+
+        /* --- CARDS & GRID LAYOUTS --- */
+        section {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 80px 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(44,38,35,0.04);
+        }
+
+        .img-container {
+            position: relative;
+            height: 300px;
+            background: #FAF8F5;
+            overflow: hidden;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.03);
+        }
+
+        .product-info {
+            padding: 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-family: var(--font-serif);
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: #777;
+            font-style: italic;
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+
+        .product-price {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: auto;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart-btn {
+            background: none;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .best-sellers-bg {
+            background-color: #FAF6F0;
+            max-width: 100%;
+        }
+        .best-sellers-bg .product-card { background-color: white; }
+
+        /* --- ABOUT US SECTION --- */
+        .about-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 { font-size: 2rem; margin-bottom: 20px; }
+        .about-text p { color: #555; margin-bottom: 20px; font-weight: 300; }
+        .about-img img { width: 100%; height: 450px; box-shadow: 0 15px 35px rgba(0,0,0,0.05); }
+
+        /* --- CONTACT SECTION --- */
+        .contact-split {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+        }
+
+        .contact-info h3 { font-size: 2rem; margin-bottom: 25px; }
+        .contact-details p { margin-bottom: 12px; font-size: 0.95rem; }
+        .contact-details strong {
+            display: inline-block;
+            width: 90px;
+            color: var(--accent);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border-color);
+            background: white;
+            font-family: inherit;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); }
+        .contact-form textarea { height: 140px; resize: none; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #1A1615;
+            color: #FAF5EB;
+            padding: 60px 25px 30px;
+        }
+
+        .footer-grid {
+            max-width: 1250px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr repeat(2, 1fr);
+            gap: 50px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col p { opacity: 0.65; font-size: 0.85rem; margin-bottom: 20px; }
+
+        .social-links a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .social-links a:hover { opacity: 1; color: var(--secondary); }
+        .footer-col li { margin-bottom: 10px; }
+        .footer-col a { font-size: 0.85rem; opacity: 0.65; }
+        .footer-col a:hover { opacity: 1; color: var(--secondary); padding-left: 3px; }
+
+        .footer-bottom {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            opacity: 0.5;
+        }
+
+        /* --- SHOPPING CART DRAWER --- */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .cart-overlay.open { opacity: 1; visibility: visible; }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 420px;
+            max-width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 2001;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+            transform: translateX(100%);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-overlay.open .cart-drawer { transform: translateX(0); }
+
+        .cart-header {
+            padding: 25px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-cart-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        .cart-items-list {
+            padding: 25px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-item-details h5 { font-size: 0.95rem; font-weight: 500; margin-bottom: 3px; }
+        .cart-item-details p { font-size: 0.85rem; color: var(--accent); }
+
+        .remove-item-btn {
+            background: none;
+            border: none;
+            color: #c94c4c;
+            font-size: 0.75rem;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .cart-footer {
+            padding: 25px;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-light);
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .checkout-btn { width: 100%; text-align: center; }
+
+        @media (max-width: 900px) {
+            .nav-menu { display: none; }
+            .about-split, .contact-split { grid-template-columns: 1fr; gap: 40px; }
+            .about-img img { height: 300px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+            .hero h2 { font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#"><h1>L'Étoile<span>.</span></h1></a>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#cakes" class="nav-link">Cakes</a>
+                <a href="#croissants" class="nav-link">Croissants</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <div class="header-right">
+                <a href="tel:+3312345678" class="phone-link">+33 1 23 45 678</a>
+                <button class="cart-icon-btn" id="openCartBtn">
+                    🛒 <span class="cart-badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" style="max-width: 100%; padding: 0;">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h2>Artisanal Elegance Baked Fresh Daily</h2>
+            <p>Experience the timeless heritage of authentic haute pâtisserie</p>
+            <a href="#cakes" class="btn">Order Now</a>
+        </div>
+    </section>
+
+    <div class="best-sellers-bg">
+        <section id="bestsellers">
+            <div class="section-title">
+                <h2>Signature Best Sellers</h2>
+                <p>Our most celebrated daily masterpieces</p>
+            </div>
+            <div class="product-grid" id="bestsellersGrid"></div>
+        </section>
+    </div>
+
+    <section id="cakes">
+        <div class="section-title">
+            <h2>Signature Cakes</h2>
+            <p>Luxurious layers curated for exceptional memories</p>
+        </div>
+        <div class="product-grid" id="cakesGrid"></div>
+    </section>
+
+    <section id="croissants" style="background-color: #FAF6F0; max-width: 100%;">
+        <div style="max-width: 1250px; margin: 0 auto; padding: 0 25px;">
+            <div class="section-title">
+                <h2>Artisanal Croissants</h2>
+                <p>Flaky, hand-laminated golden perfection</p>
+            </div>
+            <div class="product-grid" id="croissantsGrid"></div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-split">
+            <div class="about-text">
+                <h3>Our Heritage</h3>
+                <p>Founded on classic French baking traditions, L'Étoile Dorée sources exclusively premier organic grains, exceptional seasonal field fruits, and certified fine European creamery butter to bring true pastry art to life.</p>
+                <p>Every creation goes through slow, cold fermentation schedules and meticulous hands-on processes under master eyes, assuring each taste contains our signature golden standard crisp texture and aromatic depth.</p>
+            </div>
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Baking Craftsmanship">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="border-top: 1px solid var(--border-color);">
+        <div class="contact-split">
+            <div class="contact-info">
+                <h3>Visit the Salon</h3>
+                <div class="contact-details">
+                    <p><strong>Address</strong> 123 Rue de la Pâtisserie, Paris</p>
+                    <p><strong>Phone</strong> +33 1 23 45 678</p>
+                    <p><strong>Email</strong> salon@letoiledoree.com</p>
+                    <p><strong>Hours</strong> Daily: 07:00 – 18:00</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form onsubmit="event.preventDefault(); alert('Merci! Your inquiry has been sent to our concierge.'); this.reset();">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email Address" required>
+                    <textarea placeholder="How may we assist you today?" required></textarea>
+                    <button type="submit" class="btn">Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>L'Étoile Dorée</h4>
+                <p>Premium Haute Pâtisserie and exceptional counter service across historic avenues.</p>
+                <div class="social-links">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Pinterest</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Collections</h4>
+                <li><a href="#cakes">Luxury Cakes</a></li>
+                <li><a href="#croissants">Pure Butter Viennoiserie</a></li>
+                <li><a href="#bestsellers">Seasonal Specialties</a></li>
+            </div>
+            <div class="footer-col">
+                <h4>Inquiries</h4>
+                <li><a href="#contact">Contact Concierge</a></li>
+                <li><a href="#about">Our Story</a></li>
+                <li><a href="#">Private Catering</a></li>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 L'Étoile Dorée. All rights reserved.</p>
+            <p>Designed with Elegant Simplicity</p>
+        </div>
+    </footer>
+
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-drawer">
+            <div class="cart-header">
+                <h3>Your Selection</h3>
+                <button class="close-cart-btn" id="closeCartBtn">&times;</button>
+            </div>
+            <div class="cart-items-list" id="cartItemsList"></div>
+            <div class="cart-footer">
+                <div class="cart-total-row">
+                    <span>Total Subtotal:</span>
+                    <span id="cartTotalText">€0.00</span>
+                </div>
+                <button class="btn checkout-btn" onclick="alert('Thank you for choosing L\'Étoile Dorée. Proceeding to our secure checkout platform.'); clearCart();">Secure Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Всички линкове тук са обновени с проверени, стабилни и работещи URL адреси!
+        const productsMatrix = [
+            // CAKES ARRAY
+            { id: 'c1', type: 'cake', name: 'Chocolate Ganache Cake', desc: 'Deep rich chocolate sponges finished with a luxury cocoa ganache coat.', price: 38.00, img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80', bestSeller: true },
+            { id: 'c2', type: 'cake', name: 'Classic Red Velvet Cake', desc: 'Moist crimson velvet layers layered softly with smooth traditional cream cheese.', price: 42.00, img: 'https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=500&q=80', bestSeller: false },
+            { id: 'c3', type: 'cake', name: 'Wild Strawberry Cake', desc: 'Light chiffon layered with premium whipped field cream and sweet berries.', price: 39.00, img: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=500&q=80', bestSeller: true },
+            { id: 'c4', type: 'cake', name: 'New York Style Cheesecake', desc: 'Velvety, rich cream cheese structure paired with a signature butter biscuit base.', price: 35.00, img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=500&q=80', bestSeller: false },
+
+            // CROISSANTS ARRAY
+            { id: 'cr1', type: 'croissant', name: 'Classic Pure Butter Croissant', desc: 'Traditional crisp multi-layered structure rolled out with fine French premium butter.', price: 3.20, img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=80', bestSeller: true },
+            { id: 'cr2', type: 'croissant', name: 'Dark Chocolate Pain au Chocolat', desc: 'Enriched buttery dough containing structural dark fine cacao core blocks.', price: 3.80, img: 'https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&w=500&q=80', bestSeller: true },
+            { id: 'cr3', type: 'croissant', name: 'Sweet Almond Frangipane Croissant', desc: 'Baked crisp overlay topped with shaved toasted nuts and thick almond icing cream.', price: 4.20, img: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80', bestSeller: false }
+        ];
+
+        let shoppingCart = [];
+
+        const cakesGrid = document.getElementById('cakesGrid');
+        const croissantsGrid = document.getElementById('croissantsGrid');
+        const bestsellersGrid = document.getElementById('bestsellersGrid');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartItemsList = document.getElementById('cartItemsList');
+        const cartCountBadge = document.getElementById('cartCount');
+        const cartTotalText = document.getElementById('cartTotalText');
+
+        function buildGridDisplay() {
+            cakesGrid.innerHTML = '';
+            croissantsGrid.innerHTML = '';
+            bestsellersGrid.innerHTML = '';
+
+            productsMatrix.forEach(product => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'product-card';
+                cardElement.innerHTML = `
+                    <div class="img-container">
+                        <img class="product-img" src="${product.img}" alt="${product.name}" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">${product.name}</h4>
+                        <p class="product-desc">${product.desc}</p>
+                        <div class="product-price">€${product.price.toFixed(2)}</div>
+                        <button class="add-to-cart-btn" onclick="pushToCart('${product.id}')">Add To Cart</button>
+                    </div>
+                `;
+
+                if (product.type === 'cake') {
+                    cakesGrid.appendChild(cardElement);
+                } else if (product.type === 'croissant') {
+                    croissantsGrid.appendChild(cardElement.cloneNode(true));
+                }
+
+                if (product.bestSeller) {
+                    bestsellersGrid.appendChild(cardElement.cloneNode(true));
+                }
+            });
+        }
+
+        function pushToCart(id) {
+            const chosenItem = productsMatrix.find(p => p.id === id);
+            if (chosenItem) {
+                shoppingCart.push({ ...chosenItem, internalUID: Date.now() + Math.random() });
+                refreshCartUI();
+            }
+        }
+
+        function popFromCart(internalUID) {
+            shoppingCart = shoppingCart.filter(item => item.internalUID !== internalUID);
+            refreshCartUI();
+        }
+
+        function clearCart() {
+            shoppingCart = [];
+            refreshCartUI();
+            toggleCartDrawer(false);
+        }
+
+        function refreshCartUI() {
+            cartCountBadge.textContent = shoppingCart.length;
+            cartItemsList.innerHTML = '';
+            let accumulatedValue = 0;
+
+            if (shoppingCart.length === 0) {
+                cartItemsList.innerHTML = '<p style="text-align:center; color:#999; margin-top:30px; font-style:italic;">Your basket is completely empty.</p>';
+            } else {
+                shoppingCart.forEach(item => {
+                    accumulatedValue += item.price;
+                    const itemRow = document.createElement('div');
+                    itemRow.className = 'cart-item';
+                    itemRow.innerHTML = `
+                        <div class="cart-item-details">
+                            <h5>${item.name}</h5>
+                            <p>€${item.price.toFixed(2)}</p>
+                        </div>
+                        <button class="remove-item-btn" onclick="popFromCart(${item.internalUID})">Remove</button>
+                    `;
+                    cartItemsList.appendChild(itemRow);
+                });
+            }
+            cartTotalText.textContent = `€${accumulatedValue.toFixed(2)}`;
+        }
+
+        function toggleCartDrawer(state) {
+            if (state) cartOverlay.classList.add('open');
+            else cartOverlay.classList.remove('open');
+        }
+
+        document.getElementById('openCartBtn').addEventListener('click', () => toggleCartDrawer(true));
+        document.getElementById('closeCartBtn').addEventListener('click', () => toggleCartDrawer(false));
+        cartOverlay.addEventListener('click', (e) => {
+            if (e.target === cartOverlay) toggleCartDrawer(false);
+        });
+
+        window.addEventListener('DOMContentLoaded', buildGridDisplay);
+    </script>
+</body>
+</html>
